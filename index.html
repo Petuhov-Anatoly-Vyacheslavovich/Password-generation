@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Генератор паролей</title>
+  <link rel="stylesheet" href="assets/styles/style.css">
+</head>
+
+<body>
+
+  <!-- Фоновые декоративные элементы -->
+  <div class="bg-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+
+  <div class="container">
+
+    <!-- Заголовок -->
+    <header>
+      <div class="logo">🔐</div>
+      <h1>Генератор паролей</h1>
+      <p>Создавайте надёжные и безопасные пароли за секунды</p>
+    </header>
+
+    <!-- Поле с паролем -->
+    <section class="password-display">
+      <input type="text" id="password" readonly placeholder="Нажмите «Сгенерировать»">
+      <button id="copyBtn" class="icon-btn" title="Копировать в буфер">
+        <svg id="copyIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+        </svg>
+        <svg id="checkIcon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </button>
+      <button id="refreshBtn" class="icon-btn" title="Сгенерировать заново">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10" />
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+        </svg>
+      </button>
+    </section>
+
+    <!-- Индикатор сложности -->
+    <section class="strength-meter">
+      <div class="strength-bar">
+        <div class="strength-fill" id="strengthFill"></div>
+      </div>
+      <div class="strength-info">
+        <span id="strengthText">—</span>
+        <span id="strengthTime"></span>
+      </div>
+    </section>
+
+    <!-- Настройки -->
+    <section class="settings">
+
+      <!-- Длина пароля -->
+      <div class="setting-group">
+        <div class="setting-header">
+          <label for="lengthSlider">Длина пароля</label>
+          <div class="length-control">
+            <button id="lengthDown" class="length-btn">−</button>
+            <span id="lengthValue">16</span>
+            <button id="lengthUp" class="length-btn">+</button>
+          </div>
+        </div>
+        <input type="range" id="lengthSlider" min="4" max="64" value="16">
+        <div class="range-labels">
+          <span>4</span>
+          <span>64</span>
+        </div>
+      </div>
+
+      <!-- Переключатели -->
+      <div class="toggles">
+        <label class="toggle">
+          <input type="checkbox" id="uppercase" checked>
+          <span class="toggle-slider"></span>
+          <span class="toggle-label">
+            <span class="toggle-icon">🔠</span>
+            Заглавные (A–Z)
+          </span>
+        </label>
+
+        <label class="toggle">
+          <input type="checkbox" id="lowercase" checked>
+          <span class="toggle-slider"></span>
+          <span class="toggle-label">
+            <span class="toggle-icon">🔡</span>
+            Строчные (a–z)
+          </span>
+        </label>
+
+        <label class="toggle">
+          <input type="checkbox" id="numbers" checked>
+          <span class="toggle-slider"></span>
+          <span class="toggle-label">
+            <span class="toggle-icon">🔢</span>
+            Цифры (0–9)
+          </span>
+        </label>
+
+        <label class="toggle">
+          <input type="checkbox" id="symbols" checked>
+          <span class="toggle-slider"></span>
+          <span class="toggle-label">
+            <span class="toggle-icon">💎</span>
+            Символы (!@#$…)
+          </span>
+        </label>
+      </div>
+
+      <!-- Дополнительные настройки -->
+      <div class="extra-settings">
+        <label class="toggle small">
+          <input type="checkbox" id="excludeAmbiguous">
+          <span class="toggle-slider"></span>
+          <span class="toggle-label">Исключить похожие (l, 1, I, O, 0)</span>
+        </label>
+
+        <label class="toggle small">
+          <input type="checkbox" id="requireAll" checked>
+          <span class="toggle-slider"></span>
+          <span class="toggle-label">Обязательно по одному каждого типа</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Кнопка генерации -->
+    <button id="generateBtn" class="generate-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778
+                         5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3
+                         L22 7l-3-3m-3.5 3.5L19 4" />
+      </svg>
+      Сгенерировать пароль
+    </button>
+
+    <!-- История -->
+    <section class="history" id="historySection">
+      <div class="history-header">
+        <h3>📋 История паролей</h3>
+        <button id="clearHistory" class="text-btn">Очистить</button>
+      </div>
+      <div id="historyList" class="history-list">
+        <p class="history-empty">История пуста — сгенерируйте первый пароль</p>
+      </div>
+    </section>
+    
+  </div>
+
+  <!-- Уведомление -->
+  <div id="toast" class="toast">
+    <span id="toastText"></span>
+  </div>
+  <!-- Горячие клавиши (Справка) -->
+  <section class="help-shortcuts">
+    <div class="shortcuts-header">
+      <h3>⌨️ Горячие клавиши</h3>
+      <span class="toggle-help" id="toggleHelp">Свернуть</span>
+    </div>
+    <div class="shortcuts-grid" id="shortcutsGrid">
+      <div class="shortcut-item">
+        <span class="shortcut-desc">Сгенерировать новый пароль</span>
+        <div class="shortcut-keys"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>G</kbd></div>
+      </div>
+      <div class="shortcut-item">
+        <span class="shortcut-desc">Копировать в буфер обмена</span>
+        <div class="shortcut-keys"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span
+            class="plus">+</span><kbd>C</kbd></div>
+      </div>
+      <div class="shortcut-item">
+        <span class="shortcut-desc">Быстро выделить пароль</span>
+        <div class="shortcut-keys"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span
+            class="plus">+</span><kbd>P</kbd></div>
+      </div>
+    </div>
+  </section>
+<script src="assets/scripts/script.js"></script>
+</body>
+
+</html>
